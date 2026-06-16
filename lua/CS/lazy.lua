@@ -100,6 +100,9 @@ require("lazy").setup({
 
 	-- plugins
 	require("CS.plugins.lazygit"),
+
+	-- AI autocompletion
+	require("CS.plugins.supermaven"),
 }, {
 	-- lazy.nvim options
 	install = { colorscheme = { "tokyonight" } },
