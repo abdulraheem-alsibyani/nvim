@@ -1,5 +1,5 @@
 vim.deprecate = function() end
-require("CS.plugins-setup")
+require("CS.lazy")
 require("CS.core.options")
 require("CS.core.keymaps")
 require("CS.core.colorscheme")
@@ -15,4 +15,3 @@ require("CS.plugins.lsp.none-ls")
 require("CS.plugins.autopairs")
 require("CS.plugins.treesitter")
 require("CS.plugins.gitsigns")
-require("CS.plugins.lazygit")
