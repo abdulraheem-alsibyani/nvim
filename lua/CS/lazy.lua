@@ -23,6 +23,9 @@ vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
 
+	-- Neovim-aware Lua LSP (kills the "undefined global vim" warnings)
+	{ "folke/lazydev.nvim", ft = "lua", opts = {} },
+
 	-- lua functions that many plugins use
 	"nvim-lua/plenary.nvim",
 
@@ -50,26 +53,26 @@ require("lazy").setup({
 	"nvim-lualine/lualine.nvim",
 
 	-- fuzzy finding w/ telescope
-	{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" }, -- dependency for better sorting performance
-	{ "nvim-telescope/telescope.nvim", branch = "0.1.x" }, -- fuzzy finder
-	--
+	{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+	{ "nvim-telescope/telescope.nvim", branch = "0.1.x" },
+
 	-- autocompletion
-	"hrsh7th/nvim-cmp", -- completion plugin
-	"hrsh7th/cmp-buffer", -- source for text in buffer
-	"hrsh7th/cmp-path", -- source for file system paths
+	"hrsh7th/nvim-cmp",
+	"hrsh7th/cmp-buffer",
+	"hrsh7th/cmp-path",
 
 	-- snippets
-	"L3MON4D3/LuaSnip", -- snippet engine
-	"saadparwaiz1/cmp_luasnip", -- for autocompletion
-	"rafamadriz/friendly-snippets", -- useful snippets
+	"L3MON4D3/LuaSnip",
+	"saadparwaiz1/cmp_luasnip",
+	"rafamadriz/friendly-snippets",
 
 	-- managing & installing lsp servers, linters & formatters
-	"williamboman/mason.nvim", -- in charge of managing lsp servers, linters & formatters
-	"williamboman/mason-lspconfig.nvim", -- bridges gap b/w mason & lspconfig
+	"williamboman/mason.nvim",
+	"williamboman/mason-lspconfig.nvim",
 
 	-- configuring lsp servers
-	"neovim/nvim-lspconfig", -- easily configure language servers
-	"hrsh7th/cmp-nvim-lsp", -- for autocompletion
+	"neovim/nvim-lspconfig",
+	"hrsh7th/cmp-nvim-lsp",
 	{
 		"glepnir/lspsaga.nvim",
 		branch = "main",
@@ -78,11 +81,10 @@ require("lazy").setup({
 			{ "nvim-treesitter/nvim-treesitter" },
 		},
 	},
-	-- enhanced lsp uis
-	"onsails/lspkind.nvim", -- vs-code like icons for autocompletion
+	"onsails/lspkind.nvim",
 
 	-- formatting & linting
-	"jayp0521/mason-null-ls.nvim", -- bridges gap b/w mason & null-ls
+	"jayp0521/mason-null-ls.nvim",
 	{ "nvimtools/none-ls.nvim", dependencies = { "nvim-lua/plenary.nvim" } },
 	"nvimtools/none-ls-extras.nvim",
 
@@ -90,8 +92,11 @@ require("lazy").setup({
 	{ "nvim-treesitter/nvim-treesitter", build = ":TSUpdate" },
 
 	-- auto closing
-	"windwp/nvim-autopairs", -- autoclose parens, brackets, quotes, etc...
-	{ "windwp/nvim-ts-autotag", dependencies = "nvim-treesitter/nvim-treesitter" }, -- autoclose tags
+	"windwp/nvim-autopairs",
+	{ "windwp/nvim-ts-autotag", dependencies = "nvim-treesitter/nvim-treesitter" },
+
+	-- git integration
+	"lewis6991/gitsigns.nvim",
 
 	-- plugins
 	require("CS.plugins.lazygit"),
